@@ -1,0 +1,15 @@
+{
+  "description": "CapSafe Agent - a secret-safe AI payment agent for small businesses that cannot overspend. Built for AWS Amplify Your Ideas (Commercial Potential).",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "capsafe-agent",
+  "private": true,
+  "scripts": {
+    "demo": "node scripts/demo.js",
+    "start": "node src/server.js",
+    "test": "node --test test/engine.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

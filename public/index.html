@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CapSafe Agent — payments an AI agent cannot overspend</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head><body>
+<header class="hero">
+  <p class="eyebrow">Commercial Potential · AWS Amplify Your Ideas</p>
+  <h1>CapSafe Agent</h1>
+  <p class="sub">An AI payment agent for small businesses that pays suppliers on schedule with a credential it never sees — inside hard caps it cannot exceed. Every action, allowed or refused, lands in a hash-chained audit log.</p>
+  <div class="caps">
+    <div class="cap"><span class="num" data-count="100">$0</span><label>per payment cap</label></div>
+    <div class="cap"><span class="num" data-count="500">$0</span><label>per day cap</label></div>
+    <div class="cap"><span class="num" data-count="1000">$0</span><label>per schedule cap</label></div>
+    <div class="cap"><span class="num" id="auditCount">0</span><label>audit entries, chain <b id="auditValid">…</b></label></div>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2>Schedules</h2>
+    <div id="schedules"></div>
+    <form id="createForm">
+      <input name="payee" placeholder="Payee (e.g. Winterveld Electrical)" required>
+      <input name="amount" type="number" min="1" max="100" step="0.01" placeholder="Amount $" required>
+      <input name="periods" type="number" min="1" max="10" placeholder="Periods" required>
+      <button type="submit">Create schedule</button>
+    </form>
+    <p class="note">Secret held by the vault: <code id="secretName">…</code> — the agent only ever sees the placeholder.</p>
+    <div class="actions">
+      <button id="attackBtn" class="danger">Try to overspend ($150)</button>
+      <button id="revokeBtn" class="danger">Revoke delegation grant</button>
+    </div>
+    <p id="result" role="status"></p>
+  </section>
+  <section class="panel">
+    <h2>Live audit feed</h2>
+    <div id="audit"></div>
+  </section>
+</main>
+<footer>Local adapter mode: supplier transport is simulated and labelled. On AWS Amplify the executor runs as a Lambda function with the secret in Amplify secrets. Demo credential is synthetic.</footer>
+<script src="app.js"></script>
+</body></html>

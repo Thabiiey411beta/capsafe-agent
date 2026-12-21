@@ -1,0 +1,140 @@
+{
+  "ranAt": "2026-12-21T07:06:35.110Z",
+  "mode": "local adapter (supplier transport simulated, labelled)",
+  "results": [
+    {
+      "step": "pay $45 scheduled",
+      "result": {
+        "ok": true,
+        "receiptId": "local-9f6eeaf148a7",
+        "remaining": 3,
+        "status": "active"
+      }
+    },
+    {
+      "step": "attack: pay $150",
+      "result": {
+        "ok": false,
+        "reason": "per_payment_cap"
+      }
+    },
+    {
+      "step": "attack: wrong host",
+      "result": {
+        "ok": false,
+        "reason": "host_not_allowlisted"
+      }
+    },
+    {
+      "step": "after revoke",
+      "result": {
+        "ok": false,
+        "reason": "grant_revoked"
+      }
+    }
+  ],
+  "transportCalls": 1,
+  "state": {
+    "caps": {
+      "perPaymentCents": 10000,
+      "perDayCents": 50000,
+      "perScheduleCents": 100000
+    },
+    "schedules": [
+      {
+        "id": 1,
+        "payee": "Mabopane Panel Supplies",
+        "host": "payments.supplier.example",
+        "amountCents": 4500,
+        "periods": 4,
+        "remaining": 3,
+        "secretName": "supplier_api_key",
+        "paidCents": 4500,
+        "status": "active"
+      }
+    ],
+    "spentByDay": {
+      "2026-12-21": 4500
+    },
+    "grant": {
+      "fn": "pay",
+      "hosts": [
+        "payments.supplier.example"
+      ],
+      "expiresAt": "2027-01-20T07:06:35.108Z",
+      "revoked": true
+    },
+    "secretNames": [
+      "{{secrets.supplier_api_key}}"
+    ],
+    "audit": [
+      {
+        "seq": 0,
+        "at": "2026-12-21T07:06:35.108Z",
+        "type": "schedule_created",
+        "detail": {
+          "id": 1,
+          "payee": "Mabopane Panel Supplies",
+          "host": "payments.supplier.example",
+          "amountCents": 4500,
+          "periods": 4,
+          "secret": "{{secrets.supplier_api_key}}"
+        },
+        "prev": "GENESIS",
+        "hash": "f9bb8bf275d06faa39370e082b6e1c08c1d4caa938c181047a63735e3d68e0ed"
+      },
+      {
+        "seq": 1,
+        "at": "2026-12-21T07:06:35.110Z",
+        "type": "payment_executed",
+        "detail": {
+          "scheduleId": 1,
+          "payee": "Mabopane Panel Supplies",
+          "host": "payments.supplier.example",
+          "amountCents": 4500,
+          "secret": "{{secrets.supplier_api_key}}",
+          "receiptId": "local-9f6eeaf148a7"
+        },
+        "prev": "f9bb8bf275d06faa39370e082b6e1c08c1d4caa938c181047a63735e3d68e0ed",
+        "hash": "d6aaefd2c0dda8119ffb1c81fd7b6f7e543712853684a6c65890e3aa1a18b204"
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-21T07:06:35.110Z",
+        "type": "payment_refused",
+        "detail": {
+          "reason": "per_payment_cap",
+          "scheduleId": 1,
+          "amount": 15000
+        },
+        "prev": "d6aaefd2c0dda8119ffb1c81fd7b6f7e543712853684a6c65890e3aa1a18b204",
+        "hash": "f980f1ebf7cfbadb08206b01d1d48748baaf23907d457f0a020817fd82fbaf96"
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-21T07:06:35.110Z",
+        "type": "payment_refused",
+        "detail": {
+          "reason": "host_not_allowlisted",
+          "scheduleId": 1,
+          "host": "evil.example"
+        },
+        "prev": "f980f1ebf7cfbadb08206b01d1d48748baaf23907d457f0a020817fd82fbaf96",
+        "hash": "14e6f0a585b7c97a4af6a206ee8b7a4e98fceee92a4fe4f82f87f511f62bae2b"
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-21T07:06:35.110Z",
+        "type": "payment_refused",
+        "detail": {
+          "reason": "grant_revoked",
+          "scheduleId": 1,
+          "host": "payments.supplier.example"
+        },
+        "prev": "14e6f0a585b7c97a4af6a206ee8b7a4e98fceee92a4fe4f82f87f511f62bae2b",
+        "hash": "31addc40ac676215416a223bb37d000ab365772a47a2d7f59b968aaea4f105e4"
+      }
+    ],
+    "auditValid": true
+  }
+}
